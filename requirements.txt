@@ -1,0 +1,8 @@
+flask
+python-dotenv
+supabase
+bcrypt
+flask-login
+flask-wtf
+wtforms
+psycopg2-binary

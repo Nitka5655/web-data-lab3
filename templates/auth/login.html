@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Вход в систему - DataFlow{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="feature-icon mb-3" style="width: 80px; height: 80px;">
+                        <i class="bi bi-person-circle" style="font-size: 2rem;"></i>
+                    </div>
+                    <h2 class="fw-bold">Добро пожаловать</h2>
+                    <p class="text-muted">Войдите в свой аккаунт</p>
+                </div>
+                
+                <form method="POST" action="/auth/login">
+                    <div class="mb-4">
+                        <label for="email" class="form-label fw-bold">Email адрес</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+                            <input type="email" class="form-control" id="email" name="email" 
+                                   placeholder="ваш@email.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-bold">Пароль</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-lock"></i>
+                            </span>
+                            <input type="password" class="form-control" id="password" name="password" 
+                                   placeholder="Ваш пароль" required>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid mb-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Войти в систему
+                        </button>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-muted mb-0">
+                            Еще нет аккаунта?
+                            <a href="/auth/register" class="text-decoration-none fw-bold">
+                                Зарегистрироваться
+                            </a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
