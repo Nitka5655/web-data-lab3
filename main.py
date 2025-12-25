@@ -5,13 +5,8 @@ DataFlow System - Современная платформа управления
 from flask import Flask, render_template, redirect, request, flash, jsonify
 import os
 from datetime import datetime
-from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.orm import DeclarativeBase
+from database import db
 
-class Base(DeclarativeBase):
-    pass
-
-db = SQLAlchemy(model_class=Base)
 app = Flask(__name__)
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dataflow-2025-secure-key')
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
@@ -52,11 +47,13 @@ def logout():
 
 @app.route('/dashboard')
 def dashboard():
+    from models import Item
     items = Item.query.order_by(Item.created_at.desc()).all()
     return render_template('dashboard/index.html', items=[item.to_dict() for item in items])
 
 @app.route('/items/create', methods=['GET', 'POST'])
 def create_item():
+    from models import Item
     if request.method == 'POST':
         title = request.form.get('title', '').strip()
         description = request.form.get('description', '').strip()
