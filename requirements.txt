@@ -6,3 +6,5 @@ flask-login
 flask-wtf
 wtforms
 psycopg2-binary
+flask-sqlalchemy
+psycopg2-binary
