@@ -91,7 +91,7 @@ def create_item():
             return render_template('dashboard/create.html')
         
         new_item = {
-            'id': str(len(data_store) + 1),
+            'id': str(max([int(i['id']) for i in data_store]) + 1) if data_store else '1',
             'title': title,
             'description': description,
             'category': category,
